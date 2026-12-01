@@ -1,12 +1,14 @@
 # 💼 Internship Application Management System
 
-A web-based Internship Application Management System built using **Python Flask and MySQL**. The application is designed to simplify the internship recruitment process by allowing applicants to register, apply for internships, and track their applications while HR managers manage internship opportunities and applications.
+A web-based Internship Application Management System developed using **Python Flask and MySQL**. The main aim of this project is to make the internship recruitment process easier by managing applicant registration, authentication, and HR-related activities through a single platform.
 
-## 🚀 Project Overview
+I'm building this project step by step, focusing on backend development, database connectivity, authentication, and application security.
 
-The Internship Application Management System aims to provide a centralized platform for managing internship recruitment.
+## 📌 Project Overview
 
-The project is being developed incrementally, with a focus on backend development, database management, authentication, security, and user-friendly interfaces.
+The Internship Application Management System provides a platform where applicants and HR managers can access different functionalities based on their roles.
+
+The project follows a modular structure using Flask Blueprints, separate controllers, models, and database integration.
 
 ## 🛠️ Technologies Used
 
@@ -15,29 +17,35 @@ The project is being developed incrementally, with a focus on backend developmen
 | Python | Backend programming |
 | Flask | Web framework |
 | MySQL | Database management |
-| PyMySQL | Database connectivity |
+| Flask-SQLAlchemy | Database ORM |
+| PyMySQL | MySQL connectivity |
 | HTML5 | Frontend structure |
 | CSS3 | Styling |
-| Werkzeug | Password hashing and security |
+| Werkzeug | Password hashing |
+| python-dotenv | Environment configuration |
 | Git & GitHub | Version control |
 
 ## ✨ Features
 
-### Implemented Features
+### ✅ Implemented Features
 
-- Flask application setup.
+- Flask application setup and configuration.
 - MySQL database connectivity.
+- Database integration using SQLAlchemy and PyMySQL.
 - Applicant registration.
 - User login and logout.
+- Password hashing using Werkzeug.
+- Password verification during login.
 - Session management.
 - Role-based authentication.
 - Separate Applicant and HR dashboards.
-- Password hashing using Werkzeug.
-- Password verification during login.
-- Input validation for registration and login.
+- Registration and login input validation.
+- User information handling, including name, email, and qualification.
 - Custom 404 error page.
+- Environment variable configuration using `.env`.
+- Modular application structure using Flask Blueprints.
 
-### Planned Features
+### 🚧 Planned Features
 
 - Internship posting and management.
 - Applicants can browse available internships.
@@ -46,24 +54,29 @@ The project is being developed incrementally, with a focus on backend developmen
 - Application status tracking.
 - HR application review system.
 - Accept or reject internship applications.
-- Administrator dashboard.
-- User management.
-- Improved security and validation.
+- Admin dashboard and user management.
+- Improved search and filtering.
+- Additional security and validation improvements.
 - Responsive user interface.
 
 ## 📁 Project Structure
 
 ```text
-Internship-Application-Management/
+-Internship-Application-Management/
 │
 ├── controllers/
 │   ├── auth_controller.py
 │   ├── db_controller.py
 │   ├── applicant_controller.py
-│   └── hr_controller.py
+│   ├── hr_controller.py
+│   └── main_controller.py
+│
+├── database/
 │
 ├── models/
-│   └── user_model.py
+│
+├── static/
+│   └── css/
 │
 ├── templates/
 │   ├── login.html
@@ -72,20 +85,18 @@ Internship-Application-Management/
 │   ├── hr_dashboard.html
 │   └── 404.html
 │
-├── static/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
 ├── app.py
-├── config.py
 ├── requirements.txt
+├── .env
+├── .gitignore
 └── README.md
 ```
 
-*Note: The folder structure may change as development continues.*
+*The structure may change as new modules and features are added.*
 
 ## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
 
 ### 1. Clone the Repository
 
@@ -105,7 +116,7 @@ cd -Internship-Application-Management
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate the virtual environment on Windows:
 
 ```bash
 venv\Scripts\activate
@@ -119,21 +130,37 @@ pip install -r requirements.txt
 
 ### 5. Configure MySQL Database
 
-Create a MySQL database:
+Open MySQL and create the database:
 
 ```sql
 CREATE DATABASE internship_db;
 ```
 
-Configure your database credentials using environment variables. Do not upload database passwords or secret keys to GitHub.
+### 6. Configure Environment Variables
 
-### 6. Run the Application
+Create a `.env` file in the root directory and configure your database credentials:
+
+```env
+SECRET_KEY=your_secret_key
+
+MYSQL_USER=root
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_DATABASE=internship_db
+```
+
+Replace the database credentials with your local MySQL configuration.
+
+**Important:** Never upload your `.env` file or database passwords to GitHub.
+
+### 7. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open your browser:
+Open your browser and visit:
 
 ```text
 http://127.0.0.1:5001
@@ -141,25 +168,42 @@ http://127.0.0.1:5001
 
 ## 🔐 Security
 
-Security improvements being implemented include:
+Security is an important part of this project. The current implementation includes:
 
-- Password hashing using Werkzeug's `generate_password_hash()`.
+- Password hashing using `generate_password_hash()`.
 - Password verification using `check_password_hash()`.
-- Parameterized SQL queries.
-- Input validation.
 - Session management.
-- Role-based access control.
+- Role-based authentication.
+- Input validation.
+- Environment variables for sensitive configuration.
+- Database integration through SQLAlchemy.
+
+Further security improvements will be added as development continues.
 
 ## 🎯 Project Goals
 
-The main goal of this project is to develop a practical internship recruitment platform while improving my understanding of:
+Through this project, I want to improve my practical understanding of:
 
 - Python Flask development.
 - Backend application architecture.
-- Relational database management.
-- Authentication and authorization.
+- MySQL database management.
+- SQLAlchemy ORM.
+- User authentication and authorization.
+- Session handling.
 - Web application security.
-- Real-world software development practices.
+- Git and GitHub collaboration.
+- Building real-world web applications.
+
+## 🚀 Future Improvements
+
+Some improvements I plan to work on:
+
+- Complete internship application workflow.
+- Resume and document uploads.
+- Application status notifications.
+- Advanced HR management features.
+- Better dashboard UI.
+- Improved validation and error handling.
 
 ## 👨‍💻 Developer
 
@@ -171,7 +215,7 @@ The main goal of this project is to develop a practical internship recruitment p
 
 **Currently under development.**
 
-New features, improvements, and security enhancements are being added progressively.
+I'm continuously working on adding new features, improving the backend structure, fixing issues, and learning through practical implementation.
 
 ---
 
