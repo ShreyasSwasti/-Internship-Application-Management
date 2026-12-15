@@ -1,6 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash , session
-
-from models.user_model import get_user_by_email, create_applicant
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from models.user_model import get_user_by_email, create_applicant, authenticate_user
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -17,33 +16,19 @@ def register():
 
         # Check if any field is empty
         if not name or not email or not password or not qualification:
-            flash("All fields are required", "error")
+            flash("All fields are required.", "error")
             return render_template("register.html")
 
         # Check email format
-        allowed_domains = [
-            ".com",
-            ".org",
-            ".net",
-            ".edu",
-            ".gov",
-            ".in",
-            ".co.in",
-            ".ac.in"
-        ]
-
-        if "@" not in email or not any(
-            email.lower().endswith(domain)
-            for domain in allowed_domains
-        ):
-            flash("Please enter a valid email address", "error")
+        if "@" not in email:
+            flash("Please enter a valid email address.", "error")
             return render_template("register.html")
 
         # Check whether email already exists
         existing_user = get_user_by_email(email)
 
         if existing_user:
-            flash("Email already registered", "error")
+            flash("Email already registered.", "error")
             return render_template("register.html")
 
         # Create new applicant
@@ -73,36 +58,25 @@ def login():
 
         # Check if fields are empty
         if not email or not password:
-            flash("Email and password are required", "error")
+            flash("Email and password are required.", "error")
             return render_template("login.html")
 
-        # Find user by email
-        user = get_user_by_email(email)
-
-        # Check credentials
-        if not user or user["password"] != password:
-            flash("Invalid email or password", "error")
+        user = authenticate_user(email, password)
+        if not user:
+            flash("Invalid email or password.", "error")
             return render_template("login.html")
 
-        # Store user information in session
         session["user_id"] = user["id"]
-        session["name"] = user["name"]
-        session["email"] = user["email"]
+        session["user_name"] = user["name"]
         session["role"] = user["role"]
-
-        # Redirect based on role
         if user["role"] == "HR Manager":
-            return redirect(url_for("hr.dashboard"))
-
-        return redirect(url_for("applicant.dashboard"))
+            return redirect(url_for("dashboard.hr_dashboard"))
+        return redirect(url_for("dashboard.applicant_dashboard"))
 
     return render_template("login.html")
 
 @auth_bp.route("/logout")
 def logout():
-
     session.clear()
-
-    flash("You have been logged out successfully.", "success")
-
+    session.modified = True
     return redirect(url_for("auth.login"))
